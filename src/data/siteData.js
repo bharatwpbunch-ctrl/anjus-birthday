@@ -19,27 +19,48 @@
  * ============================================================================
  */
 
-import portrait from '../assets/orihime.jpg';
+import portrait from '../assets/anju-portrait.jpg';
 import stamp from '../assets/love.png';
-import heartLetter from '../assets/heart_letter.png';
-import mewmew from '../assets/mewmew.gif';
+import firstHelloPhoto from '../assets/memories/the-first-hello.jpeg';
+import lateNightTalksPhoto from '../assets/memories/late-night-talks.jpeg';
+import youAndMePhoto from '../assets/memories/you-and-me.jpeg';
+import flowersForYouPhoto from '../assets/memories/flowers-for-you.jpeg';
+import littleThingsPhoto from '../assets/memories/the-little-things.jpeg';
+import mainCharacterPhoto from '../assets/memories/your-main-character-era.jpeg';
 
 /* ---------------------------------------------------------------------------
  * 1. The people
  * ------------------------------------------------------------------------ */
 
+export const formatOrdinal = (value) => {
+  const mod100 = value % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${value}th`;
+  switch (value % 10) {
+    case 1:
+      return `${value}st`;
+    case 2:
+      return `${value}nd`;
+    case 3:
+      return `${value}rd`;
+    default:
+      return `${value}th`;
+  }
+};
+
 export const person = {
-  name: 'Trisha',
-  shortName: 'Trish',
-  age: 18,
-  birthday: '19 November',
+  name: 'Anju',
+  shortName: 'Anju',
+  birthdate: '03 December 2003',
+  age: 23,
+  birthday: '03 December',
   photo: portrait,
-  photoAlt: 'A portrait of Trisha',
+  photoAlt: 'A portrait of Anju',
 };
 
 export const sender = {
-  name: 'Rexon',
-  signature: 'Your Best Friend, Rexon',
+  name: 'Bharat',
+  role: 'Fiancé',
+  signature: 'Your Fiancé, Bharat',
 };
 
 /* ---------------------------------------------------------------------------
@@ -47,16 +68,16 @@ export const sender = {
  * ------------------------------------------------------------------------ */
 
 export const littleLetter = {
-  from: 'Rajib',
-  date: '19 · 11 · 2026',
+  from: sender.name,
+  date: '03 · 12 · 2026',
   greeting: `My dearest ${person.name},`,
   paragraphs: [
-    'Happy 18th birthday! I hope this little letter finds you smiling in that way that makes every room feel warmer.',
+    `Happy ${formatOrdinal(person.age)} birthday! I hope this little letter finds you smiling in that way that makes every room feel warmer.`,
     'Thank you for being the softest, bravest, most ridiculous part of my days. You turn ordinary moments into stories I want to keep forever.',
     'May this year be gentle with your heart, loud with your laughter, and full of every little thing you quietly wish for.',
   ],
-  closing: 'Always in your corner,',
-  signature: 'Rajib',
+  closing: 'Always yours,',
+  signature: sender.name,
   stamp,
 };
 
@@ -114,48 +135,48 @@ export const memories = [
     title: 'The first hello',
     date: 'Where it all began',
     caption: 'A simple hello that quietly turned into the best part of my days.',
-    image: person.photo,
-    imageAlt: person.photoAlt,
-    imageFit: 'cover',
+    image: firstHelloPhoto,
+    imageAlt: 'Screenshot of our very first message on 16 March',
+    imageFit: 'contain',
   },
   {
     title: 'Late-night talks',
     date: '2 a.m. club',
     caption: 'Conversations that never felt long enough, even when the sun came up.',
-    image: mewmew,
-    imageAlt: 'A tiny cat holding a heart',
+    image: lateNightTalksPhoto,
+    imageAlt: 'A late-night video call screenshot with Anju asleep and Bharat smiling',
     imageFit: 'contain',
   },
   {
     title: 'You + me',
     date: 'Our favourite equation',
-    caption: 'Two little cats, one very big feeling. It has always been us.',
-    image: '/stickers/cat-hugging.webp',
-    imageAlt: 'Two kittens hugging',
+    caption: 'Side by side, smiling through every moment. It has always been us.',
+    image: youAndMePhoto,
+    imageAlt: 'Bharat and Anju smiling together with flowers',
     imageFit: 'contain',
   },
   {
     title: 'Flowers for you',
     date: 'Just because',
     caption: 'A tiny bouquet for the girl who makes absolutely everything bloom.',
-    image: '/stickers/sticker-3.webp',
-    imageAlt: 'Pressed flower bouquet sticker',
-    imageFit: 'contain',
+    image: flowersForYouPhoto,
+    imageAlt: 'Anju smiling with a bouquet of flowers',
+    imageFit: 'cover',
   },
   {
     title: 'The little things',
     date: 'Kept on purpose',
     caption: 'Songs, screenshots, inside jokes, and moments I kept because they were ours.',
-    image: heartLetter,
-    imageAlt: 'A fabric heart with a stitched arrow',
-    imageFit: 'cover',
+    image: littleThingsPhoto,
+    imageAlt: 'Anju smiling in a cozy hoodie making peace signs',
+    imageFit: 'contain',
   },
   {
     title: 'Your main-character era',
     date: `Turning ${person.age}`,
-    caption: 'Glasses on, peace sign up, absolutely unstoppable. The world is yours.',
-    image: '/stickers/cat-glasses.webp',
-    imageAlt: 'A cat wearing glasses and a bow',
+    caption: 'Glasses on, smiling bright, absolutely unstoppable. The world is yours.',
+    image: mainCharacterPhoto,
+    imageAlt: 'Anju smiling with glasses and mehndi on her hands',
     imageFit: 'contain',
   },
 ];
@@ -187,7 +208,7 @@ export const timeline = [
   },
   {
     date: person.birthday,
-    title: `Today — your ${person.age}th birthday`,
+    title: `Today — your ${formatOrdinal(person.age)} birthday`,
     text: 'And here we are: celebrating you, the person who made all of these little moments add up to something beautiful.',
     highlight: true,
   },

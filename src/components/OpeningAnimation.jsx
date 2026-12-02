@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import confetti from 'canvas-confetti'
-import { person } from '../data/siteData'
+import { formatOrdinal, person } from '../data/siteData'
 import '../Opening.css'
 
 // Fixed presentation values — change these only if you redesign the loader.
@@ -134,7 +134,7 @@ const OpeningAnimation = ({ animateOut }) => {
 
 
           <div className="MUNNA cakeText">
-            <h1 className="MUNNA cakeText-title">Happy {person.age}th Birthday!</h1>
+            <h1 className="MUNNA cakeText-title">Happy {formatOrdinal(person.age)} Birthday!</h1>
             <div className="MUNNA cakeText-name">{person.name} <div className="MUNNA cakeText-kitty-bow"></div></div>
           </div>
 

@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local raw source images (selected photos are bundled from src/assets/)
+Images/
